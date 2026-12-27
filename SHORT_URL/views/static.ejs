@@ -10,13 +10,13 @@
 <body>
     <h1>URL Shortner</h1>
     <% if (locals.id) { %>
-        <p>URL Generated: http://localhost:8000/url/<%= id %>
+        <p>URL Generated: <a href="/url/<%= id %>">/url/<%= id %></a>
         </p>
         <% } %>
             <div>
                 <form action="/url" method="post">
                     <label for=""> Enter your original URL</label><br>
-                    <input type="text" placeholder="https://example.com" name="url"><br>
+                    <input type="url" required placeholder="https://example.com" name="url"><br>
                     <button type="submit">Submit</button>
                 </form>
             </div>

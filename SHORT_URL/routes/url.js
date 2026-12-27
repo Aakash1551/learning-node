@@ -6,9 +6,10 @@ const {
   showAnalytics,
   showAnalyticsAll
 } = require("../controllers/url");
+const { restrictToLoggedInUserOnly } = require("../middlewares/auth");
 
-router.post("/", generateNewShortURL);
+router.post("/", restrictToLoggedInUserOnly, generateNewShortURL);
+router.get("/api/analytics", restrictToLoggedInUserOnly, showAnalyticsAll);
+router.get("/analytics/:shortID", restrictToLoggedInUserOnly, showAnalytics);
 router.get("/:shortID", handle_redirectURL);
-router.get("/analytics/:shortID", showAnalytics);
-router.get("/api/analytics", showAnalyticsAll);
 module.exports = router;

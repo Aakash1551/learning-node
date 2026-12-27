@@ -9,11 +9,13 @@
 
 <body>
     <h1>Hey from server</h1>
-    <% for( let i=0; i < urls.length; i++ ) { %>
-        <li>
-            <%= urls[i].shortID %>
-        </li>
-        <% } %>
+    <ul>
+        <% for( let i=0; i < urls.length; i++ ) { %>
+            <li>
+                <%= urls[i].shortID %>
+            </li>
+            <% } %>
+    </ul>
 </body>
 
 </html>

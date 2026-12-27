@@ -1,7 +1,6 @@
-const { get } = require("mongoose");
 const jwt = require("jsonwebtoken");
 
-const secret = "Piyush@$1234";
+const secret = process.env.JWT_SECRET || "dev-only-secret-change-in-production";
 function setUser(user) {
   return jwt.sign(
     {
@@ -9,6 +8,7 @@ function setUser(user) {
       email: user.email,
     },
     secret,
+    { expiresIn: "1d" },
   );
 }
 

@@ -6,23 +6,23 @@ const staticRoute = require("./routes/staticRouter");
 const userRoute = require("./routes/user");
 const cookieParser = require("cookie-parser");
 
-const { restritcToLoggedInUserOnly, checkAuth } = require("./middlewares/auth");
+const { checkAuth } = require("./middlewares/auth");
 
 const app = express();
-const PORT = 8000;
+const PORT = process.env.PORT || 8000;
 
 app.set("view engine", "ejs");
 app.set("views", path.resolve("./views"));
 
-connectToMongoDB("mongodb://127.0.0.1:27017/short_url").then(() =>
-  console.log("Connected to Database"),
-);
+connectToMongoDB(process.env.MONGO_URL || "mongodb://127.0.0.1:27017/short_url")
+  .then(() => console.log("Connected to Database"))
+  .catch((err) => console.error("Database connection error:", err));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
-app.use("/url", restritcToLoggedInUserOnly, route);
+app.use("/url", route);
 app.use("/user", userRoute);
 app.use("/", checkAuth, staticRoute); 
 
