@@ -10,13 +10,16 @@ const urlSchema = new mongoose.Schema(
     redirectURL: {
       type: String,
       required: true,
-      // This is the original url on which the person redirects
     },
     visitHistory: [{ timeStamp: { type: Number } }],
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "users",
+    },
   },
   { timestamps: true },
 );
 
-const URL = mongoose.model('url',urlSchema)
+const URL = mongoose.model("url", urlSchema);
 
-module.exports = URL
+module.exports = URL;

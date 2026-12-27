@@ -2,7 +2,6 @@ const shortid = require("shortid");
 const URL = require("../models/url");
 
 async function generateNewShortURL(req, res) {
-  // for creating a short url, we use a service called shortid which is available on npm site and generates short id    so we do npm i shortid
   const body = req.body;
   if (!body || !body.url)
     return res.status(400).json({ msg: "url is required" });
@@ -11,8 +10,13 @@ async function generateNewShortURL(req, res) {
     shortID: shortID,
     redirectURL: body.url,
     visitHistory: [],
+    createdBy: req.user._id,
   });
-  return res.json({ id: shortID });
+  const allUrls = await URL.find({});
+  return res.render("static", {
+    id: shortID,
+    urls: allUrls,
+  });
 }
 
 async function handle_redirectURL(req, res) {
@@ -38,9 +42,16 @@ async function showAnalytics(req, res) {
   });
   res.json({ Total_Clicks: entry.visitHistory.length });
 }
+async function showAnalyticsAll(req, res) {
+  const allUrls = await URL.find({});
+  res.render("home", {
+    urls: allUrls,
+  });
+}
 
 module.exports = {
   generateNewShortURL,
   handle_redirectURL,
   showAnalytics,
+  showAnalyticsAll,
 };
