@@ -8,7 +8,7 @@ async function generateNewShortURL(req, res) {
 
   let parsedUrl;
   try {
-    parsedUrl = new URL(body.url);
+    parsedUrl = new globalThis.URL(body.url);
     if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
       return res.status(400).json({ msg: "Only http and https URLs are allowed" });
     }

@@ -18,7 +18,7 @@ function verifyPassword(password, storedPassword) {
 }
 
 async function handleUserSignUp(req, res) {
-  const { name, email, password } = req.body;
+  const { name, email, password } = req.body || {};
   if (!name || !email || !password) {
     return res.status(400).render("signup", {
       error: "All fields are required",
@@ -44,7 +44,7 @@ async function handleUserSignUp(req, res) {
 }
 
 async function handleUserLogin(req, res) {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
   if (!email || !password) {
     return res.status(400).render("login", {
       error: "Email and password are required",
@@ -56,8 +56,8 @@ async function handleUserLogin(req, res) {
       error: "Invalid Username or Password",
     });
   const token = setUser(user);
-  // res.cookie("uid", token);
-  return res.json({ token });
+  res.cookie("token", token);
+  return res.redirect("/");
 }
 module.exports = {
   handleUserSignUp,
