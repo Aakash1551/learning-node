@@ -1,0 +1,18 @@
+{
+  "name": "fileuploading",
+  "version": "1.0.0",
+  "description": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.14.2",
+    "multer": "^2.5.0",
+    "nodemon": "^3.1.15"
+  }
+}
